@@ -50,10 +50,43 @@
         <p class="overline">A study app for iPhone</p>
         <h1 id="hero-title">Your own<br>question bank<span>.</span></h1>
         <p class="hero-description">Start with a textbook page, a note, or a question you missed. Bring it into Quiz Invoker, review the questions you want to keep, and make them part of your next study session.</p>
-        <a class="action" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+        <div class="hero-actions">
+          <a class="action" href="#tutorial"><span aria-hidden="true">▶</span> Watch the tutorial</a>
+          <a href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="hero-visual"><div class="hero-screens"><figure class="screen"><img src="assets/en/add.webp" width="660" height="1434" alt="Add Quizzes screen with options to add study material" loading="eager" decoding="async"><figcaption>Add your material</figcaption></figure><figure class="screen"><img src="assets/en/library.webp" width="660" height="1434" alt="Quiz Library with 22 questions grouped by subject" loading="eager" decoding="async"><figcaption>Build your library</figcaption></figure></div></div>
     </section>
+    <section class="tutorial wrap" id="tutorial" aria-labelledby="tutorial-title">
+      <div class="tutorial-heading">
+        <p class="overline">English tutorial · 2:41</p>
+        <h2 id="tutorial-title">Build your first practice set</h2>
+      </div>
+      <video controls playsinline preload="none" width="1120" height="960"
+             poster="assets/en/tutorial.jpg" aria-labelledby="tutorial-title">
+        <source src="assets/en/tutorial.mp4" type="video/mp4">
+        <track kind="captions" src="assets/en/tutorial.vtt" srclang="en" label="English">
+        <a href="assets/en/tutorial.mp4">Watch the English tutorial (MP4)</a>
+      </video>
+      <div class="chapters" role="group" aria-label="Jump to a chapter" hidden>
+        <button type="button" data-start="0"><span>0:00</span>Start with your materials</button>
+        <button type="button" data-start="36.25"><span>0:36</span>Import the ZIP with “Share a copy”</button>
+        <button type="button" data-start="72.5"><span>1:12</span>Ask your AI for a hint</button>
+        <button type="button" data-start="132.58"><span>2:13</span>Practice offline and add notes</button>
+      </div>
+    </section>
+    <script>
+      const video = document.querySelector('#tutorial video');
+      const chapters = document.querySelector('#tutorial .chapters');
+      chapters.hidden = false;
+      chapters.addEventListener('click', event => {
+        const chapter = event.target.closest('button');
+        if (!chapter) return;
+        video.currentTime = Number(chapter.dataset.start);
+        video.play().catch(() => video.focus());
+        video.scrollIntoView({ block: 'nearest' });
+      });
+    </script>
     <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
       <div class="section-head"><h2 id="workflow-title">From a page to a practice habit</h2><p>Keep the questions that matter to you, then come back to them over time.</p></div>
       <article class="story story-intro">
