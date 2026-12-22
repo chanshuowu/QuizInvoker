@@ -45,22 +45,11 @@
     <nav aria-label="Site navigation"><a href="en/support.html">Support</a><a href="en/privacy.html">Privacy Policy</a><details class="language-picker"><summary>Language</summary><ul class="language-options"><li><a href="index.html" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="zh-Hant/index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="zh-Hans/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="de/index.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></li><li><a href="hi/index.html" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="id/index.html" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="ja/index.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="ko/index.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="mr/index.html" lang="mr" hreflang="mr">मराठी</a></li><li><a href="pl/index.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR/index.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="pt-PT/index.html" lang="pt-PT" hreflang="pt-PT">Português (Portugal)</a></li><li><a href="ru/index.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ta/index.html" lang="ta" hreflang="ta">தமிழ்</a></li><li><a href="th/index.html" lang="th" hreflang="th">ไทย</a></li><li><a href="tr/index.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="uk/index.html" lang="uk" hreflang="uk">Українська</a></li><li><a href="vi/index.html" lang="vi" hreflang="vi">Tiếng Việt</a></li></ul></details></nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="overline">A study app for iPhone</p>
-        <h1 id="hero-title">Your own<br>question bank<span>.</span></h1>
-        <p class="hero-description">Start with a textbook page, a note, or a question you missed. Bring it into Quiz Invoker, review the questions you want to keep, and make them part of your next study session.</p>
-        <div class="hero-actions">
-          <a class="action watch-tutorial" href="#tutorial" hreflang="en"><span aria-hidden="true">▶</span> <span>Watch the tutorial</span> <span class="duration">2:41</span></a>
-          <a href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <div class="hero-visual"><div class="hero-screens"><figure class="screen"><img src="assets/en/add.webp" width="660" height="1434" alt="Add Quizzes screen with options to add study material" loading="eager" decoding="async"><figcaption>Add your material</figcaption></figure><figure class="screen"><img src="assets/en/library.webp" width="660" height="1434" alt="Quiz Library with 22 questions grouped by subject" loading="eager" decoding="async"><figcaption>Build your library</figcaption></figure></div></div>
-    </section>
     <section class="tutorial wrap" id="tutorial" aria-labelledby="tutorial-title">
       <div class="tutorial-heading">
-        <p class="overline">English tutorial · 2:41</p>
-        <h2 id="tutorial-title">Build your first practice set</h2>
+        <p class="overline">Quiz Invoker · iPhone tutorial</p>
+        <h1 id="tutorial-title">Your own <br>question bank<span>.</span></h1>
+        <p class="tutorial-description">Turn textbooks, notes, and tests into practice questions with an AI app you already use.</p>
       </div>
       <video controls playsinline preload="none" width="1120" height="960"
              poster="assets/en/tutorial.jpg" aria-labelledby="tutorial-title">
@@ -68,6 +57,10 @@
         <track kind="captions" src="assets/en/tutorial.vtt" srclang="en" label="English">
         <a href="assets/en/tutorial.mp4">Watch the English tutorial (MP4)</a>
       </video>
+      <div class="hero-actions">
+        <a class="action watch-tutorial" href="#tutorial" hreflang="en"><span aria-hidden="true">▶</span> <span>Watch the tutorial</span> <span class="duration">2:41</span></a>
+        <a href="#workflow">How it works <span aria-hidden="true">↓</span></a>
+      </div>
       <div class="chapters" role="group" aria-label="Jump to a chapter" hidden>
         <button type="button" data-start="0"><span>0:00</span>Start with your materials</button>
         <button type="button" data-start="36.25"><span>0:36</span>Import the ZIP with “Share a copy”</button>
@@ -78,13 +71,22 @@
     <script>
       const video = document.querySelector('#tutorial video');
       const chapters = document.querySelector('#tutorial .chapters');
+      const watch = document.querySelector('#tutorial .watch-tutorial');
+      function playTutorial() {
+        video.play().catch(() => video.focus());
+        video.scrollIntoView({ block: 'nearest' });
+      }
+      watch.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playTutorial();
+      });
       chapters.hidden = false;
       chapters.addEventListener('click', event => {
         const chapter = event.target.closest('button');
         if (!chapter) return;
         video.currentTime = Number(chapter.dataset.start);
-        video.play().catch(() => video.focus());
-        video.scrollIntoView({ block: 'nearest' });
+        playTutorial();
       });
     </script>
     <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
@@ -96,7 +98,7 @@
           <p>Add a photo, PDF, document, or note. Quiz Invoker prepares the material and instructions for a compatible external AI app of your choice. Review and import the results before adding them to your library.</p>
           <ul class="story-tags"><li>Choose your material</li><li>Review results</li><li>Keep your questions</li></ul>
         </div>
-        
+        <div class="stage stage-intro"><figure class="screen"><img src="assets/en/add.webp" width="660" height="1434" alt="Add Quizzes screen with options to add study material" loading="lazy" decoding="async"><figcaption>Add your material</figcaption></figure><figure class="screen"><img src="assets/en/library.webp" width="660" height="1434" alt="Quiz Library with 22 questions grouped by subject" loading="lazy" decoding="async"><figcaption>Build your library</figcaption></figure></div>
       </article>
       <article class="story story-share">
         <div class="story-copy">
