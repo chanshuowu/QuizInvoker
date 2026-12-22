@@ -45,18 +45,53 @@
     <nav aria-label="網站導覽"><a href="support.html">使用支援</a><a href="privacy.html">隱私權政策</a><details class="language-picker"><summary>語言</summary><ul class="language-options"><li><a href="../index.html" lang="en" hreflang="en">English</a></li><li><a href="index.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li><li><a href="../zh-Hans/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../de/index.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../hi/index.html" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../id/index.html" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="../mr/index.html" lang="mr" hreflang="mr">मराठी</a></li><li><a href="../pl/index.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="../pt-BR/index.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../pt-PT/index.html" lang="pt-PT" hreflang="pt-PT">Português (Portugal)</a></li><li><a href="../ru/index.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ta/index.html" lang="ta" hreflang="ta">தமிழ்</a></li><li><a href="../th/index.html" lang="th" hreflang="th">ไทย</a></li><li><a href="../tr/index.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../uk/index.html" lang="uk" hreflang="uk">Українська</a></li><li><a href="../vi/index.html" lang="vi" hreflang="vi">Tiếng Việt</a></li></ul></details></nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="overline">iPhone 學習 App</p>
-        <h1 id="hero-title">把手上的教材，<br>變成自己的題庫<span>。</span></h1>
-        <p class="hero-description">從一頁課本、一則筆記，或一道答錯的題目開始。把它帶進 Quiz Invoker，確認想保留的題目，下一輪練習就能用上。</p>
-        <div class="hero-actions">
-          <a class="action watch-tutorial" href="../index.html#tutorial" hreflang="en"><span aria-hidden="true">▶</span> <span>觀看英文教學影片</span> <span class="duration">2:41</span></a>
-          <a href="#workflow">看看怎麼用 <span aria-hidden="true">↓</span></a>
-        </div>
+    <section class="tutorial wrap" id="tutorial" aria-labelledby="tutorial-title">
+      <div class="tutorial-heading">
+        <p class="overline">Quiz Invoker · iPhone 學習 App</p>
+        <h1 id="tutorial-title">把手上的教材， <br>變成自己的題庫<span>。</span></h1>
+        <p class="tutorial-description">從一頁課本、一則筆記，或一道答錯的題目開始。把它帶進 Quiz Invoker，確認想保留的題目，下一輪練習就能用上。</p>
       </div>
-      <div class="hero-visual"><div class="hero-screens"><figure class="screen"><img src="../assets/zh-Hant/add.webp" width="660" height="1434" alt="新增題目畫面，顯示可加入教材的選項" loading="eager" decoding="async"><figcaption>加入教材</figcaption></figure><figure class="screen"><img src="../assets/zh-Hant/library.webp" width="660" height="1434" alt="依科目分組的 22 題題庫" loading="eager" decoding="async"><figcaption>整理自己的題庫</figcaption></figure></div></div>
+      <figure class="tutorial-media">
+        <video controls playsinline preload="none" width="1120" height="960"
+               poster="../assets/zh-Hant/tutorial.jpg" aria-labelledby="tutorial-title" aria-describedby="tutorial-notice">
+          <source src="../assets/zh-Hant/tutorial.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/zh-Hant/tutorial.vtt" srclang="zh-Hant" label="繁體中文">
+          <a href="../assets/zh-Hant/tutorial.mp4">觀看繁中教學影片 (MP4)</a>
+        </video>
+        <figcaption id="tutorial-notice"><span>本教學使用 AI 輔助製作，包含翻譯、配音及部分畫面重製。</span><span>AI 對談為教學示範，實際操作介面及回應可能因語言、版本與所使用的 AI 服務而異。</span></figcaption>
+      </figure>
+      <div class="hero-actions">
+        <a class="action watch-tutorial" href="#tutorial" hreflang="zh-Hant"><span aria-hidden="true">▶</span> <span>觀看繁中教學影片</span> <span class="duration">2:49</span></a>
+        <a href="#workflow">看看怎麼用 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="chapters" role="group" aria-label="跳至教學章節" hidden>
+        <button type="button" data-start="0"><span>0:00</span>用自己的教材出題</button>
+        <button type="button" data-start="39.71"><span>0:40</span>選「分享副本」匯入題目包</button>
+        <button type="button" data-start="80.04"><span>1:20</span>請 AI 提供解題提示</button>
+        <button type="button" data-start="137.75"><span>2:18</span>離線練習與新增筆記</button>
+      </div>
     </section>
+    <script>
+      const video = document.querySelector('#tutorial video');
+      const chapters = document.querySelector('#tutorial .chapters');
+      const watch = document.querySelector('#tutorial .watch-tutorial');
+      function playTutorial() {
+        video.play().catch(() => video.focus());
+        video.scrollIntoView({ block: 'nearest' });
+      }
+      watch.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playTutorial();
+      });
+      chapters.hidden = false;
+      chapters.addEventListener('click', event => {
+        const chapter = event.target.closest('button');
+        if (!chapter) return;
+        video.currentTime = Number(chapter.dataset.start);
+        playTutorial();
+      });
+    </script>
     <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
       <div class="section-head"><h2 id="workflow-title">從一頁教材，到每天的練習</h2><p>收下真正想複習的題目，過幾天再回來看看自己還記得多少。</p></div>
       <article class="story story-intro">
@@ -66,7 +101,7 @@
           <p>加入照片、PDF、文件或筆記。Quiz Invoker 會整理教材和出題指示，讓你分享給選擇的相容外部 AI App。你可以檢查匯回的結果，再把想練的題目加入題庫。</p>
           <ul class="story-tags"><li>選擇教材</li><li>檢查結果</li><li>收進題庫</li></ul>
         </div>
-        
+        <div class="stage stage-intro"><figure class="screen"><img src="../assets/zh-Hant/add.webp" width="660" height="1434" alt="新增題目畫面，顯示可加入教材的選項" loading="lazy" decoding="async"><figcaption>加入教材</figcaption></figure><figure class="screen"><img src="../assets/zh-Hant/library.webp" width="660" height="1434" alt="依科目分組的 22 題題庫" loading="lazy" decoding="async"><figcaption>整理自己的題庫</figcaption></figure></div>
       </article>
       <article class="story story-share">
         <div class="story-copy">

@@ -45,18 +45,53 @@
     <nav aria-label="Navegação do site"><a href="support.html">Suporte</a><a href="privacy.html">Política de privacidade</a><details class="language-picker"><summary>Idioma</summary><ul class="language-options"><li><a href="../index.html" lang="en" hreflang="en">English</a></li><li><a href="../zh-Hant/index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="../zh-Hans/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../de/index.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../hi/index.html" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../id/index.html" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="../mr/index.html" lang="mr" hreflang="mr">मराठी</a></li><li><a href="../pl/index.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="index.html" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português (Brasil)</a></li><li><a href="../pt-PT/index.html" lang="pt-PT" hreflang="pt-PT">Português (Portugal)</a></li><li><a href="../ru/index.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ta/index.html" lang="ta" hreflang="ta">தமிழ்</a></li><li><a href="../th/index.html" lang="th" hreflang="th">ไทย</a></li><li><a href="../tr/index.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../uk/index.html" lang="uk" hreflang="uk">Українська</a></li><li><a href="../vi/index.html" lang="vi" hreflang="vi">Tiếng Việt</a></li></ul></details></nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="overline">Um app de estudos para iPhone</p>
-        <h1 id="hero-title">Seu próprio banco<br>de questões</h1>
-        <p class="hero-description">Comece com uma página do livro, uma anotação ou uma questão que você errou. Leve o material ao Quiz Invoker, confira as questões que quer guardar e use-as na próxima sessão de estudo.</p>
-        <div class="hero-actions">
-          <a class="action watch-tutorial" href="../index.html#tutorial" hreflang="en"><span aria-hidden="true">▶</span> <span>Assistir ao tutorial em inglês</span> <span class="duration">2:41</span></a>
-          <a href="#workflow">Veja como funciona <span aria-hidden="true">↓</span></a>
-        </div>
+    <section class="tutorial wrap" id="tutorial" aria-labelledby="tutorial-title">
+      <div class="tutorial-heading">
+        <p class="overline">Quiz Invoker · Um app de estudos para iPhone</p>
+        <h1 id="tutorial-title">Seu próprio banco <br>de questões</h1>
+        <p class="tutorial-description">Comece com uma página do livro, uma anotação ou uma questão que você errou. Leve o material ao Quiz Invoker, confira as questões que quer guardar e use-as na próxima sessão de estudo.</p>
       </div>
-      <div class="hero-visual"><div class="hero-screens"><figure class="screen"><img src="../assets/pt-BR/add.webp" width="660" height="1434" alt="Tela “Adicionar questões” com opções para adicionar materiais de estudo" loading="eager" decoding="async"><figcaption>Adicione seu material</figcaption></figure><figure class="screen"><img src="../assets/pt-BR/library.webp" width="660" height="1434" alt="Banco com 22 questões de exemplo agrupadas por matéria" loading="eager" decoding="async"><figcaption>Monte seu banco</figcaption></figure></div></div>
+      <figure class="tutorial-media">
+        <video controls playsinline preload="none" width="1120" height="960"
+               poster="../assets/en/tutorial.jpg" aria-labelledby="tutorial-title" aria-describedby="tutorial-notice">
+          <source src="../assets/en/tutorial.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/en/tutorial.vtt" srclang="en" label="English">
+          <a href="../assets/en/tutorial.mp4">Assistir ao tutorial em inglês (MP4)</a>
+        </video>
+        <figcaption id="tutorial-notice"><span>Este tutorial foi produzido com a ajuda de IA na tradução, na narração e na recriação de algumas telas.</span><span>As conversas com a IA são exemplos. A interface e as respostas podem variar conforme o idioma, a versão e o serviço de IA utilizado.</span></figcaption>
+      </figure>
+      <div class="hero-actions">
+        <a class="action watch-tutorial" href="#tutorial" hreflang="pt-BR"><span aria-hidden="true">▶</span> <span>Assistir ao tutorial em inglês</span> <span class="duration">2:41</span></a>
+        <a href="#workflow">Veja como funciona <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="chapters" role="group" aria-label="Ir para um capítulo" hidden>
+        <button type="button" data-start="0"><span>0:00</span>Comece com seu próprio material</button>
+        <button type="button" data-start="36.25"><span>0:36</span>Compartilhe uma cópia do ZIP para importá-lo</button>
+        <button type="button" data-start="72.5"><span>1:12</span>Peça uma dica à IA</button>
+        <button type="button" data-start="132.58"><span>2:13</span>Pratique offline e adicione notas</button>
+      </div>
     </section>
+    <script>
+      const video = document.querySelector('#tutorial video');
+      const chapters = document.querySelector('#tutorial .chapters');
+      const watch = document.querySelector('#tutorial .watch-tutorial');
+      function playTutorial() {
+        video.play().catch(() => video.focus());
+        video.scrollIntoView({ block: 'nearest' });
+      }
+      watch.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playTutorial();
+      });
+      chapters.hidden = false;
+      chapters.addEventListener('click', event => {
+        const chapter = event.target.closest('button');
+        if (!chapter) return;
+        video.currentTime = Number(chapter.dataset.start);
+        playTutorial();
+      });
+    </script>
     <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
       <div class="section-head"><h2 id="workflow-title">De uma página a uma rotina de estudos</h2><p>Guarde as questões que importam para você e volte a elas com o tempo.</p></div>
       <article class="story story-intro">
@@ -66,7 +101,7 @@
           <p>Adicione uma foto, um PDF, um documento ou uma anotação. O Quiz Invoker prepara os materiais e as instruções para um app externo de IA compatível à sua escolha. Confira e importe os resultados antes de adicioná-los ao seu banco de questões.</p>
           <ul class="story-tags"><li>Escolha o material</li><li>Confira os resultados</li><li>Guarde as questões</li></ul>
         </div>
-        
+        <div class="stage stage-intro"><figure class="screen"><img src="../assets/pt-BR/add.webp" width="660" height="1434" alt="Tela “Adicionar questões” com opções para adicionar materiais de estudo" loading="lazy" decoding="async"><figcaption>Adicione seu material</figcaption></figure><figure class="screen"><img src="../assets/pt-BR/library.webp" width="660" height="1434" alt="Banco com 22 questões de exemplo agrupadas por matéria" loading="lazy" decoding="async"><figcaption>Monte seu banco</figcaption></figure></div>
       </article>
       <article class="story story-share">
         <div class="story-copy">

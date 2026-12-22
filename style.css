@@ -299,7 +299,7 @@ html[lang="zh-Hant"] .landing :is(h1,h2,h3) {
   font-size: .9rem;
   font-weight: 650;
 }
-html[lang="en"] .landing .masthead { margin-bottom: 0; }
+.landing .masthead { margin-bottom: 0; }
 .tutorial {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -310,14 +310,34 @@ html[lang="en"] .landing .masthead { margin-bottom: 0; }
 .tutorial-heading { align-self: end; }
 .tutorial-heading .overline { margin-bottom: 10px; }
 .tutorial-heading h1 { font-size: clamp(2.35rem, 4.7vw, 3.95rem); line-height: 1.03; }
+html:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"],[lang="ko"]) .tutorial-heading h1 {
+  font-size: clamp(1.65rem, 3.7vw, 3rem);
+  line-height: 1.22;
+}
 .tutorial-heading h1 span { color: #6d4bad; }
 .tutorial-description { line-height: 1.5; margin: 16px 0 0; }
 .tutorial .hero-actions { gap: 8px 16px; }
-.tutorial video {
+.tutorial-media {
+  margin: 0;
+  min-width: 0;
   grid-column: 2;
   grid-row: 1 / 4;
   place-self: center;
   width: min(100%, 91vh);
+}
+.tutorial-media figcaption {
+  color: #525970;
+  font-size: .82rem;
+  line-height: 1.52;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.tutorial-media figcaption span { display: block; }
+.tutorial-media figcaption span + span { margin-top: .22em; }
+.tutorial video {
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 7 / 6;
   border-radius: 14px;
@@ -347,11 +367,11 @@ html[lang="en"] .landing .masthead { margin-bottom: 0; }
 .chapters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 780px) {
   .tutorial { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 0 30px; }
-  .tutorial video { grid-column: 1; grid-row: 1; width: min(100%, 85svh); }
+  .tutorial-media { grid-column: 1; grid-row: 1; width: min(100%, 85svh); }
   .tutorial .hero-actions { grid-row: 2; justify-content: space-between; gap: 10px; font-size: .82rem; }
   .tutorial-heading .overline { display: none; }
   .tutorial-heading h1 { font-size: clamp(1.5rem, 6.8vw, 2.45rem); }
-  .tutorial-heading h1 br { display: none; }
+  html:not(:is([lang="zh-Hant"],[lang="zh-Hans"],[lang="ja"],[lang="ko"])) .tutorial-heading h1 br { display: none; }
   .tutorial-description { margin-top: 8px; }
   .tutorial .watch-tutorial { padding-inline: 12px; gap: 7px; font-size: .84rem; }
 }
@@ -376,7 +396,6 @@ html[lang="en"] .landing .masthead { margin-bottom: 0; }
   padding: clamp(27px, 6vw, 66px) 0;
   border-top: 1px solid var(--rule);
 }
-html:not([lang="en"]) .story-intro { display: block; max-width: 68ch; }
 .story-study .stage { grid-column: 1; grid-row: 1; }
 .story-study .story-copy { grid-column: 2; grid-row: 1; }
 .ordinal {

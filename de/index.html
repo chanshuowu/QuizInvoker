@@ -45,18 +45,53 @@
     <nav aria-label="Seitennavigation"><a href="support.html">Hilfe und Support</a><a href="privacy.html">Datenschutzerklärung</a><details class="language-picker"><summary>Sprache</summary><ul class="language-options"><li><a href="../index.html" lang="en" hreflang="en">English</a></li><li><a href="../zh-Hant/index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="../zh-Hans/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="index.html" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="../es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../hi/index.html" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../id/index.html" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="../mr/index.html" lang="mr" hreflang="mr">मराठी</a></li><li><a href="../pl/index.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="../pt-BR/index.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../pt-PT/index.html" lang="pt-PT" hreflang="pt-PT">Português (Portugal)</a></li><li><a href="../ru/index.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ta/index.html" lang="ta" hreflang="ta">தமிழ்</a></li><li><a href="../th/index.html" lang="th" hreflang="th">ไทย</a></li><li><a href="../tr/index.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../uk/index.html" lang="uk" hreflang="uk">Українська</a></li><li><a href="../vi/index.html" lang="vi" hreflang="vi">Tiếng Việt</a></li></ul></details></nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="overline">Eine Lern-App fürs iPhone</p>
-        <h1 id="hero-title">Deine eigene<br>Fragensammlung</h1>
-        <p class="hero-description">Beginne mit einer Schulbuchseite, einer Notiz oder einer Frage, die du falsch beantwortet hast. Übernimm in Quiz Invoker die Fragen, die du beim nächsten Mal üben möchtest.</p>
-        <div class="hero-actions">
-          <a class="action watch-tutorial" href="../index.html#tutorial" hreflang="en"><span aria-hidden="true">▶</span> <span>Videoanleitung auf Englisch</span> <span class="duration">2:41</span></a>
-          <a href="#workflow">So funktioniert’s <span aria-hidden="true">↓</span></a>
-        </div>
+    <section class="tutorial wrap" id="tutorial" aria-labelledby="tutorial-title">
+      <div class="tutorial-heading">
+        <p class="overline">Quiz Invoker · Eine Lern-App fürs iPhone</p>
+        <h1 id="tutorial-title">Deine eigene <br>Fragensammlung</h1>
+        <p class="tutorial-description">Beginne mit einer Schulbuchseite, einer Notiz oder einer Frage, die du falsch beantwortet hast. Übernimm in Quiz Invoker die Fragen, die du beim nächsten Mal üben möchtest.</p>
       </div>
-      <div class="hero-visual"><div class="hero-screens"><figure class="screen"><img src="../assets/de/add.webp" width="660" height="1434" alt="Ansicht „Fragen hinzufügen“ mit Auswahlmöglichkeiten für Lernmaterial" loading="eager" decoding="async"><figcaption>Material hinzufügen</figcaption></figure><figure class="screen"><img src="../assets/de/library.webp" width="660" height="1434" alt="Fragenbibliothek mit 22 nach Fach gruppierten Beispielfragen" loading="eager" decoding="async"><figcaption>Deine Sammlung aufbauen</figcaption></figure></div></div>
+      <figure class="tutorial-media">
+        <video controls playsinline preload="none" width="1120" height="960"
+               poster="../assets/en/tutorial.jpg" aria-labelledby="tutorial-title" aria-describedby="tutorial-notice">
+          <source src="../assets/en/tutorial.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/en/tutorial.vtt" srclang="en" label="English">
+          <a href="../assets/en/tutorial.mp4">Videoanleitung auf Englisch (MP4)</a>
+        </video>
+        <figcaption id="tutorial-notice"><span>Bei der Übersetzung, der Vertonung und der Nachbildung einzelner Bildschirmansichten für dieses Tutorial kam KI zum Einsatz.</span><span>Die Gespräche mit der KI dienen als Beispiele. Je nach Sprache, Version und KI-Dienst können die Benutzeroberfläche und die Antworten abweichen.</span></figcaption>
+      </figure>
+      <div class="hero-actions">
+        <a class="action watch-tutorial" href="#tutorial" hreflang="de"><span aria-hidden="true">▶</span> <span>Videoanleitung auf Englisch</span> <span class="duration">2:41</span></a>
+        <a href="#workflow">So funktioniert’s <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="chapters" role="group" aria-label="Kapitel auswählen" hidden>
+        <button type="button" data-start="0"><span>0:00</span>Mit eigenen Lernmaterialien starten</button>
+        <button type="button" data-start="36.25"><span>0:36</span>ZIP-Datei als Kopie teilen und importieren</button>
+        <button type="button" data-start="72.5"><span>1:12</span>Die KI um einen Tipp bitten</button>
+        <button type="button" data-start="132.58"><span>2:13</span>Offline üben und Notizen ergänzen</button>
+      </div>
     </section>
+    <script>
+      const video = document.querySelector('#tutorial video');
+      const chapters = document.querySelector('#tutorial .chapters');
+      const watch = document.querySelector('#tutorial .watch-tutorial');
+      function playTutorial() {
+        video.play().catch(() => video.focus());
+        video.scrollIntoView({ block: 'nearest' });
+      }
+      watch.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playTutorial();
+      });
+      chapters.hidden = false;
+      chapters.addEventListener('click', event => {
+        const chapter = event.target.closest('button');
+        if (!chapter) return;
+        video.currentTime = Number(chapter.dataset.start);
+        playTutorial();
+      });
+    </script>
     <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
       <div class="section-head"><h2 id="workflow-title">Von der Buchseite zur Lernroutine</h2><p>Sammle die Fragen, die dir wichtig sind, und greif sie später wieder auf.</p></div>
       <article class="story story-intro">
@@ -66,7 +101,7 @@
           <p>Füge ein Foto, eine PDF-Datei, ein Dokument oder eine Notiz hinzu. Quiz Invoker bereitet das Material und die Anweisungen für eine kompatible externe KI-App deiner Wahl vor. Prüfe und importiere die Ergebnisse, bevor du sie in deine Sammlung übernimmst.</p>
           <ul class="story-tags"><li>Material auswählen</li><li>Ergebnisse prüfen</li><li>Fragen übernehmen</li></ul>
         </div>
-        
+        <div class="stage stage-intro"><figure class="screen"><img src="../assets/de/add.webp" width="660" height="1434" alt="Ansicht „Fragen hinzufügen“ mit Auswahlmöglichkeiten für Lernmaterial" loading="lazy" decoding="async"><figcaption>Material hinzufügen</figcaption></figure><figure class="screen"><img src="../assets/de/library.webp" width="660" height="1434" alt="Fragenbibliothek mit 22 nach Fach gruppierten Beispielfragen" loading="lazy" decoding="async"><figcaption>Deine Sammlung aufbauen</figcaption></figure></div>
       </article>
       <article class="story story-share">
         <div class="story-copy">

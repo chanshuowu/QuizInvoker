@@ -45,18 +45,53 @@
     <nav aria-label="Навигация по сайту"><a href="support.html">Поддержка</a><a href="privacy.html">Политика конфиденциальности</a><details class="language-picker"><summary>Выбрать язык</summary><ul class="language-options"><li><a href="../index.html" lang="en" hreflang="en">English</a></li><li><a href="../zh-Hant/index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="../zh-Hans/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../de/index.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../hi/index.html" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../id/index.html" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="../mr/index.html" lang="mr" hreflang="mr">मराठी</a></li><li><a href="../pl/index.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="../pt-BR/index.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../pt-PT/index.html" lang="pt-PT" hreflang="pt-PT">Português (Portugal)</a></li><li><a href="index.html" lang="ru" hreflang="ru" aria-current="page">Русский</a></li><li><a href="../ta/index.html" lang="ta" hreflang="ta">தமிழ்</a></li><li><a href="../th/index.html" lang="th" hreflang="th">ไทย</a></li><li><a href="../tr/index.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../uk/index.html" lang="uk" hreflang="uk">Українська</a></li><li><a href="../vi/index.html" lang="vi" hreflang="vi">Tiếng Việt</a></li></ul></details></nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="overline">Приложение для учёбы на iPhone</p>
-        <h1 id="hero-title">Ваш личный<br>банк вопросов</h1>
-        <p class="hero-description">Начните со страницы учебника, конспекта или задания, в котором ошиблись. Добавьте материал в Quiz Invoker, проверьте полученные вопросы и сохраните те, к которым хотите вернуться.</p>
-        <div class="hero-actions">
-          <a class="action watch-tutorial" href="../index.html#tutorial" hreflang="en"><span aria-hidden="true">▶</span> <span>Видеоинструкция на английском</span> <span class="duration">2:41</span></a>
-          <a href="#workflow">Как это работает <span aria-hidden="true">↓</span></a>
-        </div>
+    <section class="tutorial wrap" id="tutorial" aria-labelledby="tutorial-title">
+      <div class="tutorial-heading">
+        <p class="overline">Quiz Invoker · Приложение для учёбы на iPhone</p>
+        <h1 id="tutorial-title">Ваш личный <br>банк вопросов</h1>
+        <p class="tutorial-description">Начните со страницы учебника, конспекта или задания, в котором ошиблись. Добавьте материал в Quiz Invoker, проверьте полученные вопросы и сохраните те, к которым хотите вернуться.</p>
       </div>
-      <div class="hero-visual"><div class="hero-screens"><figure class="screen"><img src="../assets/ru/add.webp" width="660" height="1434" alt="Экран «Добавить вопросы» со способами добавления учебных материалов" loading="eager" decoding="async"><figcaption>Добавьте материалы</figcaption></figure><figure class="screen"><img src="../assets/ru/library.webp" width="660" height="1434" alt="Банк из 22 демонстрационных вопросов, сгруппированных по предметам" loading="eager" decoding="async"><figcaption>Соберите банк вопросов</figcaption></figure></div></div>
+      <figure class="tutorial-media">
+        <video controls playsinline preload="none" width="1120" height="960"
+               poster="../assets/en/tutorial.jpg" aria-labelledby="tutorial-title" aria-describedby="tutorial-notice">
+          <source src="../assets/en/tutorial.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/en/tutorial.vtt" srclang="en" label="English">
+          <a href="../assets/en/tutorial.mp4">Видеоинструкция на английском (MP4)</a>
+        </video>
+        <figcaption id="tutorial-notice"><span>При создании этого видеоурока ИИ помог с переводом, озвучкой и воссозданием отдельных экранов.</span><span>Диалоги с ИИ приведены для примера. Интерфейс и ответы могут различаться в зависимости от языка, версии и используемого ИИ-сервиса.</span></figcaption>
+      </figure>
+      <div class="hero-actions">
+        <a class="action watch-tutorial" href="#tutorial" hreflang="ru"><span aria-hidden="true">▶</span> <span>Видеоинструкция на английском</span> <span class="duration">2:41</span></a>
+        <a href="#workflow">Как это работает <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="chapters" role="group" aria-label="Выбрать главу" hidden>
+        <button type="button" data-start="0"><span>0:00</span>Начните со своих материалов</button>
+        <button type="button" data-start="36.25"><span>0:36</span>Поделитесь копией ZIP-файла для импорта</button>
+        <button type="button" data-start="72.5"><span>1:12</span>Попросите подсказку у ИИ</button>
+        <button type="button" data-start="132.58"><span>2:13</span>Занимайтесь офлайн и делайте заметки</button>
+      </div>
     </section>
+    <script>
+      const video = document.querySelector('#tutorial video');
+      const chapters = document.querySelector('#tutorial .chapters');
+      const watch = document.querySelector('#tutorial .watch-tutorial');
+      function playTutorial() {
+        video.play().catch(() => video.focus());
+        video.scrollIntoView({ block: 'nearest' });
+      }
+      watch.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playTutorial();
+      });
+      chapters.hidden = false;
+      chapters.addEventListener('click', event => {
+        const chapter = event.target.closest('button');
+        if (!chapter) return;
+        video.currentTime = Number(chapter.dataset.start);
+        playTutorial();
+      });
+    </script>
     <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
       <div class="section-head"><h2 id="workflow-title">От страницы учебника к практике</h2><p>Сохраняйте нужные вопросы и возвращайтесь к ним по мере необходимости.</p></div>
       <article class="story story-intro">
@@ -66,7 +101,7 @@
           <p>Добавьте фото, PDF, документ или заметку. Quiz Invoker подготовит материалы и инструкции для выбранного вами совместимого приложения с ИИ. Проверьте полученные вопросы и импортируйте их в свой банк.</p>
           <ul class="story-tags"><li>Выберите материалы</li><li>Проверьте результат</li><li>Сохраните вопросы</li></ul>
         </div>
-        
+        <div class="stage stage-intro"><figure class="screen"><img src="../assets/ru/add.webp" width="660" height="1434" alt="Экран «Добавить вопросы» со способами добавления учебных материалов" loading="lazy" decoding="async"><figcaption>Добавьте материалы</figcaption></figure><figure class="screen"><img src="../assets/ru/library.webp" width="660" height="1434" alt="Банк из 22 демонстрационных вопросов, сгруппированных по предметам" loading="lazy" decoding="async"><figcaption>Соберите банк вопросов</figcaption></figure></div>
       </article>
       <article class="story story-share">
         <div class="story-copy">
