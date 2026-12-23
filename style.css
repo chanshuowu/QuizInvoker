@@ -558,3 +558,37 @@ html[lang="de"] .landing .hero h1 {
     font-size: clamp(1.85rem, 8.45vw, 3.45rem);
   }
 }
+
+/* App Store entry point: visible before the tutorial at every screen size. */
+.landing .masthead .store-link {
+  flex: 0 1 auto;
+  margin-inline-start: auto;
+  min-height: 44px;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.35;
+  padding: 8px 14px;
+  font-size: .84rem;
+  overflow-wrap: anywhere;
+}
+.landing .masthead nav { justify-content: flex-end; }
+.landing .store-footer-link { font-weight: 750; }
+@media (max-width: 780px) {
+  .landing .masthead {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 7px 10px;
+  }
+  .landing .masthead .store-link {
+    justify-self: end;
+    max-width: 100%;
+    margin: 0;
+    padding: 7px 9px;
+    font-size: .78rem;
+  }
+  .landing .masthead nav {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
